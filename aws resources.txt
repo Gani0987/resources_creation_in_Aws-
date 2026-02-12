@@ -1,0 +1,13 @@
+provider "aws" {
+    region = "us-east-1"
+}
+
+resource "aws_instance" "dev_env"{
+    ami = "ami-0c1fe732b5494dc14"
+    instance_type = "t3.micro"
+    key_name = "daily-use"
+    vpc_security_group_ids = ["sg-01e88bf65b7f7ec25"]
+    tags={
+        Name = "demo-server"
+    }
+}
